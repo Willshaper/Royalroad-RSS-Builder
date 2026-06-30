@@ -1,27 +1,30 @@
 # RoyalRoad RSS Builder
 
-A static, single-file web app that builds a combined RoyalRoad RSS feed from a list of fictions. Successor to the `extract.py` script — now runnable in the browser and hostable on GitHub Pages.
+A static web app that builds one combined RoyalRoad RSS feed from a list of fictions. It runs entirely in the browser and saves your list to localStorage.
 
-## What it does
+Live site: https://willshaper.github.io/Royalroad-RSS-Builder/
 
-- **Add a novel** — paste a full or short fiction link (`https://www.royalroad.com/fiction/156215/...`). It pulls the numeric ID and fetches the novel's title from RoyalRoad's RSS feed.
-- **Import an existing feed** — paste a syndication URL (`.../fiction/syndication/92144,106438,...`); every ID is extracted and each title is fetched.
-- **Generated RSS feed** — a live `.../fiction/syndication/{ids}` link you can copy or open. Subscribe to it in any RSS reader.
-- **Edit / re-fetch / remove** — click a title to rename it, `↻` to re-fetch, `✕` to remove.
-- **Clear all data** — wipes the list and localStorage.
-- Everything persists in your browser via **localStorage**.
+## Features
 
-## The CORS proxy
+- **Add a novel.** Paste a full or short fiction link such as `https://www.royalroad.com/fiction/156215/`. The app reads the numeric ID and fetches the novel's title from its RoyalRoad RSS feed.
+- **Import an existing feed.** Paste a syndication URL such as `https://www.royalroad.com/fiction/syndication/92144,106438,34009`. Every ID is pulled out and each title is fetched.
+- **Generated RSS feed.** The output box shows a live `.../fiction/syndication/{ids}` link. Copy it or open it, then subscribe in any RSS reader.
+- **Edit, re-fetch, remove.** Click a title to rename it, press the refresh button to fetch the title again, press the cross to remove a novel.
+- **Clear all data.** Wipes the list and the saved localStorage entry.
 
-GitHub Pages is static, and RoyalRoad blocks cross-origin browser requests (CORS). To read titles, the app routes the RSS request through a public CORS proxy (default: `allorigins.win`). If fetches start failing, the proxy is probably down — open **"Title fetch failing? Change the CORS proxy"** at the bottom and pick another. Titles can always be edited by hand, so a dead proxy never blocks you (you'll just get a fallback title from the URL slug).
+## CORS proxy
 
-## Hosting on GitHub Pages
+RoyalRoad blocks cross-origin browser requests, so the app reads titles through a public CORS proxy. The default is `allorigins.win`. If title fetches fail, the proxy is likely down: open "Title fetch failing? Change the CORS proxy" at the bottom of the page and pick another one.
 
-1. Create a new GitHub repository and push these files (`index.html`, `README.md`).
-2. In the repo: **Settings → Pages**.
-3. Under **Build and deployment**, set **Source = Deploy from a branch**, **Branch = main**, folder **/ (root)**, then **Save**.
-4. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
+A failed fetch never blocks you. The novel is still added with a fallback title taken from the URL slug, shown in amber, and you can click it to type the correct title by hand.
 
 ## Running locally
 
-Just open `index.html` in a browser — no build step, no server needed.
+Open `index.html` in a browser. There is no build step and no server.
+
+## Hosting on GitHub Pages
+
+1. Push these files to a GitHub repository.
+2. Open **Settings > Pages**.
+3. Set **Source** to **Deploy from a branch**, pick your branch, set the folder to **/ (root)**, then save.
+4. The site goes live at `https://<username>.github.io/<repo-name>/` within a minute or two.
