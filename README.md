@@ -2,6 +2,8 @@
 
 A static web app that builds one combined RoyalRoad RSS feed from a list of fictions. It runs entirely in the browser and saves your list to localStorage.
 
+Unofficial tool, not affiliated with or endorsed by Royal Road. It only reads the public RSS feeds on royalroad.com.
+
 Live site: https://willshaper.github.io/Royalroad-RSS-Builder/
 
 ## Features
